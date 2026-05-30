@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/web-server",
+    "crates/workflow-engine",
+    "crates/storage-layer",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+# Web framework
+actix-web = "4.4"
+actix-cors = "0.6"
+actix-web-lab = "0.20"
+actix-files = "0.6"
+bytes = "1.5"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+
+# Database
+sqlx = { version = "0.7", features = ["postgres", "runtime-tokio", "macros", "chrono"] }
+sea-orm = { version = "0.12", features = ["sqlx-postgres", "runtime-tokio-rustls"] }
+sea-orm-migration = "0.12"
+
+# Redis
+redis = { version = "0.24", features = ["aio", "tokio-comp"] }
+
+# GraphQL
+async-graphql = { version = "6.0", features = ["chrono", "uuid"] }
+async-graphql-actix-web = "6.0"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_qs = "0.12"
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID
+uuid = { version = "1.6", features = ["serde", "v4"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# State machine
+statemachine = "0.3"
